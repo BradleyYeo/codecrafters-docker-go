@@ -22,9 +22,9 @@ func main() {
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 
-	// Apply Chroot jail
 	cmd.SysProcAttr = &syscall.SysProcAttr{
-		Chroot: dir,
+		Chroot:     dir,
+		Cloneflags: syscall.CLONE_NEWPID,
 	}
 
 	err := cmd.Run()
